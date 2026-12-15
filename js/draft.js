@@ -1,5 +1,6 @@
 import { S, $, esc, fmt, team, owner, rosterById, maxpf, season, standings, playoffResults, pickLabel, teamCell } from './core.js';
 import { DRAFT_REVIEW_HTML } from './draft-archive.js';
+import { shareButton } from './share.js';
 
 const ROUNDS = [1, 2, 3];
 const FUTURE = [2028, 2029];
@@ -56,9 +57,10 @@ function boardHTML(order) {
   });
   const split = order.findIndex(x => x.playoff);
   if (split > 0) rows.splice(split, 0, `<tr class="cutline"><td colspan="6">Playoff teams · inverse finish, champion picks last</td></tr>`);
-  return `<div class="panel">
+  const caption = `${NEXT} Rookie Draft · ${anyProjected ? 'playoff slots projected' : 'order set'}`;
+  return `<div class="panel" id="draft-board">
     <div class="panel-head"><div><p class="kicker">${NEXT} ROOKIE DRAFT · 3 ROUNDS · LINEAR</p><h2>Draft order</h2></div>
-    <p class="panel-note">${sea.regDone ? 'Picks 1–' + order.filter(x => !x.playoff).length + ' are set by regular-season MaxPF.' : 'Projected from current standings.'}${anyProjected ? ' Playoff slots lock as the bracket resolves.' : ''}</p></div>
+    <p class="panel-note">${sea.regDone ? 'Picks 1–' + order.filter(x => !x.playoff).length + ' are set by regular-season MaxPF.' : 'Projected from current standings.'}${anyProjected ? ' Playoff slots lock as the bracket resolves.' : ''}</p>${shareButton('draft-board', caption)}</div>
     <div class="table-wrap"><table class="data-table draft-table"><thead><tr><th>#</th><th>Original slot</th><th></th>${ROUNDS.map(r => `<th>Round ${r}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>
   </div>`;
 }

@@ -1,4 +1,5 @@
-import { S, $, esc, toast, fmt, team, teamCell, avatar, standings, season, weeksPlayed, rosterById, wins, losses, ties, pf, maxpf, ordinal } from './core.js';
+import { shareButton } from './share.js';
+import { S, $, esc, fmt, team, teamCell, avatar, standings, season, weeksPlayed, rosterById, wins, losses, ties, pf, maxpf, ordinal } from './core.js';
 
 // ---- Players and lineups ------------------------------------------------------
 
@@ -149,7 +150,7 @@ function perfectRows(M) {
 
 function perfectSection(M) {
   return `<section class="panel lab-section" id="lab-perfect">
-    <div class="panel-head"><div><p class="kicker">Manager perfection</p><h2>The luck-free table</h2></div>${shareButton('lab-perfect')}
+    <div class="panel-head"><div><p class="kicker">Manager perfection</p><h2>The luck-free table</h2></div>${shareButton('lab-perfect', labCaption())}
       <div class="seg" data-perfect-sort>${Object.entries(SORTS).map(([k, [l]]) => `<button data-sort="${k}" class="${k === perfectSort ? 'active' : ''}">${l}</button>`).join('')}</div></div>
     <p class="panel-note lab-note"><strong>No-luck record:</strong> your score against every other team, every week. It removes schedule luck. <strong>Luck:</strong> actual wins minus the wins that no-luck record predicts. <strong>Perfect manager:</strong> the no-luck record if you had started your best possible lineup every week. <strong>Lineup cost:</strong> wins lost to start/sit calls.</p>
     <div class="table-wrap"><table class="data-table lab-table"><thead><tr><th>#</th><th>Team</th><th class="num">Actual</th><th class="num">No-luck</th><th class="num">Luck</th><th class="num">Perfect manager</th><th class="num">Lineup cost</th><th class="num">Perfection</th></tr></thead>
@@ -177,7 +178,7 @@ function positionSection(M) {
   }).join('');
   const wr = (league.WR || 0) / leagueTotal, rb = (league.RB || 0) / leagueTotal;
   return `<section class="panel lab-section" id="lab-positions">
-    <div class="panel-head"><div><p class="kicker">Where the points come from</p><h2>Scoring by position</h2></div>${shareButton('lab-positions')}
+    <div class="panel-head"><div><p class="kicker">Where the points come from</p><h2>Scoring by position</h2></div>${shareButton('lab-positions', labCaption())}
       <div class="legend">${order.map(p => `<span><i class="pos-${p.toLowerCase()}"></i>${p}</span>`).join('')}</div></div>
     <p class="panel-note lab-note">Share of each team's starting-lineup points by position. Across the league, receivers produced ${pctStr(wr)} of starter points and running backs ${pctStr(rb)}. A team whose top player supplies 20% or more is flagged as a one-man show.</p>
     <div class="table-wrap"><table class="data-table lab-table"><thead><tr><th>Team</th><th>Mix</th>${POS.map(p => `<th class="num">${p}</th>`).join('')}<th>Top player</th></tr></thead>
@@ -205,7 +206,7 @@ function consistencySection(M) {
       <td class="num">${t.boom}</td><td class="num">${t.bust}</td><td><span class="type ${type[1]}">${type[0]}</span></td></tr>`;
   }).join('');
   return `<section class="panel lab-section" id="lab-consistency">
-    <div class="panel-head"><div><p class="kicker">Boom or bust</p><h2>Consistency</h2></div>${shareButton('lab-consistency')}
+    <div class="panel-head"><div><p class="kicker">Boom or bust</p><h2>Consistency</h2></div>${shareButton('lab-consistency', labCaption())}
       <div class="legend"><span><i class="lg-line"></i>Floor to ceiling</span><span><i class="lg-box"></i>Typical week (avg ± 1 SD)</span><span><i class="lg-dot"></i>Average</span></div></div>
     <p class="panel-note lab-note">Two teams can average the same and be very different to play. Boom weeks are top-3 scores in the league that week; bust weeks are bottom-3. The steadiest third of the league is tagged Steady, the swingiest third Boom or bust.</p>
     <div class="table-wrap"><table class="data-table lab-table"><thead><tr><th>Team</th>
@@ -241,7 +242,7 @@ function h2hSection(M) {
   const rematches = new Set();
   M.games.forEach(g => { const k = [g.a, g.b].sort().join('-'); if (between(g.a, g.b).length > 1) rematches.add(k); });
   return `<section class="panel lab-section" id="lab-h2h">
-    <div class="panel-head"><div><p class="kicker">Rivalries</p><h2>Head-to-head</h2></div>${shareButton('lab-h2h')}
+    <div class="panel-head"><div><p class="kicker">Rivalries</p><h2>Head-to-head</h2></div>${shareButton('lab-h2h', labCaption())}
       <div class="legend"><span><i class="lg-win"></i>Row team won</span><span><i class="lg-loss"></i>Row team lost</span><span><i class="lg-split"></i>Split</span></div></div>
     ${M.games.length ? `<div class="trend-grid lab-cards">
       <div class="trend-card"><span>Biggest blowout</span><strong>${fmt(margin(blow))} pts</strong><small>${gameLine(blow)}</small></div>
@@ -281,7 +282,7 @@ const TRADE_PAGE = 8;
 
 function tradeSection() {
   const trades = tradeModel();
-  const head = `<div class="panel-head"><div><p class="kicker">Deal ledger</p><h2>Trade tracker</h2></div>${shareButton('lab-trades')}</div>`;
+  const head = `<div class="panel-head"><div><p class="kicker">Deal ledger</p><h2>Trade tracker</h2></div>${shareButton('lab-trades', labCaption())}</div>`;
   if (!trades.length) return `<section class="panel lab-section" id="lab-trades">${head}<div class="empty-state">No completed trades found yet.</div></section>`;
   const pickName = p => {
     const orig = rosterById(p.roster_id);
@@ -318,59 +319,7 @@ function tradeSection() {
     ${trades.length > TRADE_PAGE ? `<button class="text-button trade-more" id="trade-more">Show all ${trades.length} trades</button>` : ''}</section>`;
 }
 
-// ---- Share as image ------------------------------------------------------------------
-// Renders a section at desktop width (so phones get the full table) and hands the PNG to the
-// phone's share sheet, or downloads it on desktop.
-
-const shareButton = id => `<button class="share-button" data-share="${id}" title="Save or share this section as an image">Share ↗</button>`;
-let h2cPromise;
-const loadH2C = () => h2cPromise || (h2cPromise = new Promise((resolve, reject) => {
-  const s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-  s.onload = () => resolve(window.html2canvas);
-  s.onerror = () => { h2cPromise = null; reject(Error('Could not load the image tool. Check your connection.')); };
-  document.head.appendChild(s);
-}));
-
-async function shareSection(id, btn) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const label = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Preparing…';
-  try {
-    const h2c = await loadH2C();
-    const title = el.querySelector('h2')?.textContent || 'Data Lab';
-    const weeks = weeksPlayed().filter(w => w.week <= season().regWeeks).length;
-    const canvas = await h2c(el, {
-      backgroundColor: '#0d1b15', scale: 2, logging: false, useCORS: true,
-      windowWidth: 1240, windowHeight: 1600, scrollX: 0, scrollY: -window.scrollY,
-      onclone: doc => {
-        const c = doc.getElementById(id);
-        c.classList.add('share-shot');
-        c.insertAdjacentHTML('afterbegin', `<div class="share-brand"><b>THE COMBINE</b><span>Data Lab · ${S.league.season || ''} · through Week ${weeks}</span></div>`);
-        c.insertAdjacentHTML('beforeend', '<div class="share-foot">the-combine.ca</div>');
-      },
-    });
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
-    const file = new File([blob], `combine-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`, { type: 'image/png' });
-    if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: `The Combine: ${title}` });
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = file.name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      toast('Image saved to your downloads.');
-    }
-  } catch (e) {
-    if (e?.name !== 'AbortError') toast(e?.message || 'Could not create the image.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = label;
-  }
-}
+const labCaption = () => `Data Lab · ${S.league.season || ''} · through Week ${weeksPlayed().filter(w => w.week <= season().regWeeks).length}`;
 
 // ---- Page -----------------------------------------------------------------------
 
@@ -403,8 +352,6 @@ export function renderAnalytics() {
       sort.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === sort));
     }
     if (e.target.id === 'trade-more') filterTrades(true);
-    const share = e.target.closest('[data-share]');
-    if (share) shareSection(share.dataset.share, share);
   };
   const sel = $('#trade-team');
   if (sel) sel.onchange = () => filterTrades(false);
