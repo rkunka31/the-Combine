@@ -8,6 +8,11 @@ html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(215,181,109,.08),transparent 60%),var(--ink);color:var(--cream);font-family:var(--body);min-height:100vh;-webkit-font-smoothing:antialiased}
 button{font:inherit}
 .muted{color:var(--muted)}
+.trade-filter{padding:14px 22px 0}
+.trade-filter label{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.trade-more{margin:0 22px 22px}
+.trade[hidden],.trade-more[hidden]{display:none}
+.trade-team b .muted{font:500 12px var(--body)}
 code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px;font-size:.9em}
 
 /* Top bar & navigation */
