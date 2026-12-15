@@ -7,10 +7,16 @@ const FLEX = { FLEX: ['RB', 'WR', 'TE'], SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'], R
 const BENCH = new Set(['BN', 'IR', 'TAXI']);
 const isDef = pid => /^[A-Z]{2,3}$/.test(pid);
 
-const posOf = pid => {
+// Lineup eligibility comes from fantasy_positions (a DB can be WR-eligible, a FB is RB-eligible).
+const eligibleFor = pid => {
   const p = S.players?.[pid];
-  if (p) return p.position || p.fantasy_positions?.[0] || null;
-  return isDef(pid) ? 'DEF' : null;
+  if (p) return p.fantasy_positions?.length ? p.fantasy_positions : p.position ? [p.position] : [];
+  return isDef(pid) ? ['DEF'] : [];
+};
+// Display position: the first fantasy position that is a standard offensive slot, if any.
+const posOf = pid => {
+  const el = eligibleFor(pid);
+  return el.find(x => POS.includes(x)) || el[0] || null;
 };
 const playerName = pid => {
   const p = S.players?.[pid];
@@ -34,13 +40,14 @@ function optimalScore(m) {
   const pts = m.players_points || {};
   const pool = (m.players || []).map(pid => {
     const i = (m.starters || []).indexOf(pid);
-    return { pid, pos: posOf(pid) || (i >= 0 ? starterPos(m, pid, i) : null), pts: Number(pts[pid] || 0) };
-  }).filter(p => p.pos).sort((a, b) => b.pts - a.pts);
+    const el = eligibleFor(pid);
+    return { pid, el: el.length ? el : i >= 0 ? [starterPos(m, pid, i)] : [], pts: Number(pts[pid] || 0) };
+  }).filter(p => p.el.length).sort((a, b) => b.pts - a.pts);
   const order = lineupSlots().map(eligible).sort((a, b) => a.length - b.length);
   const used = new Set();
   let total = 0;
   order.forEach(el => {
-    const p = pool.find(x => !used.has(x.pid) && el.includes(x.pos));
+    const p = pool.find(x => !used.has(x.pid) && x.el.some(pos => el.includes(pos)));
     if (p) { used.add(p.pid); total += p.pts; }
   });
   // Never report a perfect lineup below what was actually scored (covers unknown positions).
@@ -270,6 +277,8 @@ function tradeModel() {
   });
 }
 
+const TRADE_PAGE = 8;
+
 function tradeSection() {
   const trades = tradeModel();
   const head = `<div class="panel-head"><div><p class="kicker">Deal ledger</p><h2>Trade tracker</h2></div></div>`;
@@ -278,7 +287,7 @@ function tradeSection() {
     const orig = rosterById(p.roster_id);
     return `${p.season} Round ${p.round}${p.roster_id !== p.owner_id ? ` <em>(${esc(team(orig))})</em>` : ''}`;
   };
-  const cards = trades.map(({ t, sides }) => {
+  const cards = trades.map(({ t, sides }, idx) => {
     const when = new Date(t.status_updated || t.created || 0);
     const hasPlayers = sides.some(s => s.players.length);
     const ranked = [...sides].sort((a, b) => b.pts - a.pts);
@@ -287,10 +296,10 @@ function tradeSection() {
     const verdict = !hasPlayers ? 'Picks only. Judged at the draft.'
       : gap < 5 ? 'Dead even so far.'
       : `${esc(team(lead.r))} leads by ${fmt(gap)} pts${pending ? ', with picks still to be drafted' : ''}.`;
-    return `<article class="trade">
+    return `<article class="trade" data-teams="${sides.map(s => s.id).join(' ')}" ${idx >= TRADE_PAGE ? 'hidden' : ''}>
       <header><span>Week ${t.leg || '—'} · ${when.getTime() ? when.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span><strong>${verdict}</strong></header>
       <div class="trade-sides">${sides.map(s => `<div class="trade-side ${hasPlayers && s === lead && gap >= 5 ? 'lead' : ''}">
-        <div class="trade-team">${teamCell(s.r, null)}<b>${hasPlayers ? `${fmt(s.pts)} pts` : ''}</b></div>
+        <div class="trade-team">${teamCell(s.r, null)}<b>${hasPlayers ? s.players.length ? `${fmt(s.pts)} pts` : '<span class="muted">Picks only</span>' : ''}</b></div>
         <p class="kicker">Received</p>
         <ul>${s.players.map(p => `<li><span>${esc(playerName(p.pid))} <em>${esc(posOf(p.pid) || '')}</em></span><b>${fmt(p.pts)}<small>${p.starts} start${p.starts === 1 ? '' : 's'}</small></b></li>`).join('')}
         ${s.picks.map(p => `<li><span>${pickName(p)}</span><b class="pick-tag">Pick</b></li>`).join('')}
@@ -304,7 +313,9 @@ function tradeSection() {
   const [busyId, busyN] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
   return `<section class="panel lab-section" id="lab-trades">${head}
     <p class="panel-note lab-note">Value is starter points: what each player scored in the lineup of the team that received him, from the trade week on. Bench points don't count. Draft picks are listed but not scored until they are used. ${trades.length} trade${trades.length === 1 ? '' : 's'} so far${busyN > 1 ? `; ${esc(team(rosterById(busyId)))} has made the most (${busyN})` : ''}.</p>
-    <div class="trade-list">${cards}</div></section>`;
+    <div class="trade-filter"><label>Team <select id="trade-team" class="control"><option value="">All teams</option>${[...S.rosters].sort((a, b) => team(a).localeCompare(team(b))).map(r => `<option value="${r.roster_id}">${esc(team(r))} (${counts.get(r.roster_id) || 0})</option>`).join('')}</select></label></div>
+    <div class="trade-list">${cards}</div>
+    ${trades.length > TRADE_PAGE ? `<button class="text-button trade-more" id="trade-more">Show all ${trades.length} trades</button>` : ''}</section>`;
 }
 
 // ---- Page -----------------------------------------------------------------------
@@ -337,6 +348,22 @@ export function renderAnalytics() {
       $('#perfect-body').innerHTML = perfectRows(M);
       sort.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === sort));
     }
+    if (e.target.id === 'trade-more') filterTrades(true);
   };
+  const sel = $('#trade-team');
+  if (sel) sel.onchange = () => filterTrades(false);
+}
+
+// A team filter shows all of that team's trades; with no filter only the latest page shows until expanded.
+function filterTrades(expand) {
+  const id = $('#trade-team').value, more = $('#trade-more');
+  const all = expand || !!id || (more && more.hidden);
+  let n = 0;
+  document.querySelectorAll('#lab-trades .trade').forEach(a => {
+    const match = !id || a.dataset.teams.split(' ').includes(id);
+    a.hidden = !match || (!all && n >= TRADE_PAGE);
+    if (match) n++;
+  });
+  if (more) more.hidden = all;
 }
 
