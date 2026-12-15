@@ -54,7 +54,7 @@
 
     const path=parsed.pathname.replace(/^\/v1/,'');
 
-    // Historical analytics must never delay standings, draft, contacts or commentary.
+    // Historical analytics must never delay standings, draft or commentary.
     // The analytics page will show preseason mode until a prebuilt stats snapshot is added.
     if(/^\/stats\/nfl\/regular\/2025\//.test(path)){
       return new Response('{}',{status:200,headers:{'content-type':'application/json','x-combine-source':'deferred-analytics'}});

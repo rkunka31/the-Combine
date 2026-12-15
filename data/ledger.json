@@ -1,0 +1,206 @@
+{
+  "currency": "CAD",
+  "annualFee": 50,
+  "payoutSplit": [
+    [
+      "Champion",
+      0.6
+    ],
+    [
+      "Runner-up",
+      0.2
+    ],
+    [
+      "Third place",
+      0.1
+    ],
+    [
+      "Regular-season winner",
+      0.1
+    ]
+  ],
+  "entries": [
+    {
+      "id": "seed-1",
+      "date": null,
+      "type": "in",
+      "rosterId": 1,
+      "team": "Kunks31",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-2",
+      "date": null,
+      "type": "in",
+      "rosterId": 2,
+      "team": "Sensitive Specht Slayer",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-3",
+      "date": null,
+      "type": "in",
+      "rosterId": 3,
+      "team": "McSpencer",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-4",
+      "date": null,
+      "type": "in",
+      "rosterId": 4,
+      "team": "Goofy’s Gridiron Gang",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-5",
+      "date": null,
+      "type": "in",
+      "rosterId": 5,
+      "team": "Off Constantly",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-6",
+      "date": null,
+      "type": "in",
+      "rosterId": 6,
+      "team": "SwampSniper5",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-7",
+      "date": null,
+      "type": "in",
+      "rosterId": 7,
+      "team": "Vilhelmthebrave",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-8",
+      "date": null,
+      "type": "in",
+      "rosterId": 8,
+      "team": "SlappyMonkey",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-9",
+      "date": null,
+      "type": "in",
+      "rosterId": 9,
+      "team": "Taylor Made",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-10",
+      "date": null,
+      "type": "in",
+      "rosterId": 10,
+      "team": "Lil Kev",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-11",
+      "date": null,
+      "type": "in",
+      "rosterId": 11,
+      "team": "SpiceyChorizo",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-12",
+      "date": null,
+      "type": "in",
+      "rosterId": 12,
+      "team": "bobbyboucher",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-13",
+      "date": null,
+      "type": "in",
+      "rosterId": 13,
+      "team": "93 Problems",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "seed-14",
+      "date": null,
+      "type": "in",
+      "rosterId": 14,
+      "team": "inquire22",
+      "seasons": [
+        2026,
+        2027
+      ],
+      "amount": 100,
+      "note": "Initial payment, Seasons 1 and 2"
+    }
+  ]
+}
