@@ -13,7 +13,8 @@
 
   function loadSnapshot(){
     if(!snapshotPromise){
-      snapshotPromise=nativeFetch(`data/sleeper-core.json?v=20260714-fast`,{cache:'force-cache'})
+      // Always fetch the latest synced snapshot; a cached copy would freeze the week and records.
+      snapshotPromise=nativeFetch(`data/sleeper-core.json?v=${Date.now()}`,{cache:'no-store'})
         .then(r=>r.ok?r.json():null)
         .catch(()=>null);
     }
