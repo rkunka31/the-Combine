@@ -298,6 +298,18 @@ main{position:relative;z-index:1}
 .pick-tag{font-size:9px!important;letter-spacing:1px;text-transform:uppercase;color:var(--gold)!important}
 .muted{color:var(--muted)}
 
+.share-button{border:1px solid rgba(215,181,109,.5);background:rgba(215,181,109,.08);color:var(--gold2);border-radius:8px;padding:7px 12px;font:600 12px var(--body);cursor:pointer;white-space:nowrap}
+.share-button:hover{background:rgba(215,181,109,.18)}
+.share-button:disabled{opacity:.6;cursor:wait}
+.share-shot{margin:0!important;box-shadow:none!important;border-radius:0!important;width:1180px}
+.share-shot .share-button,.share-shot .seg,.share-shot .trade-filter,.share-shot .trade-more{display:none!important}
+.share-shot .table-wrap{overflow:visible}
+.share-shot .h2h tbody th,.share-shot .h2h-corner{max-width:none;background:none}
+.share-brand{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--gold);color:var(--ink)}
+.share-brand b{font:700 18px var(--display);letter-spacing:2px}
+.share-brand span{font-size:12px;font-weight:700;letter-spacing:.6px}
+.share-foot{padding:12px 22px;text-align:right;font-size:11px;letter-spacing:1px;color:var(--muted);border-top:1px solid var(--line)}
+
 /* Ledger admin */
 .admin-body{border-top:1px solid var(--line);padding:18px 22px 22px;color:#d5ddd7;font-size:13px;line-height:1.6}
 .form-row{display:flex;gap:10px;margin-top:12px}
