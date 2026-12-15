@@ -1,4 +1,4 @@
-import { CFG, $, $$, setStatus, toast, loadAll, loadMatchups, loadBracket, loadLedger } from './core.js';
+import { CFG, $, $$, setStatus, toast, loadAll, loadMatchups, loadBracket, loadLedger, loadTransactions } from './core.js';
 import { renderDashboard } from './dashboard.js';
 import { renderStandings } from './standings.js';
 import { renderReport } from './report.js';
@@ -44,7 +44,7 @@ async function refresh() {
   btn.disabled = true;
   btn.textContent = 'Refreshing…';
   try {
-    await Promise.all([loadMatchups(), loadBracket(), loadLedger()]);
+    await Promise.all([loadMatchups(), loadBracket(), loadLedger(), loadTransactions()]);
     renderAll();
     toast('Refreshed with the latest scores.');
   } catch (e) {

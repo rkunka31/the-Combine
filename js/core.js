@@ -8,7 +8,7 @@ export const CFG = {
 
 export const S = {
   league: {}, state: {}, users: [], rosters: [], players: {},
-  drafts: [], startupPicks: [], tradedPicks: [], matchups: [], bracket: null,
+  drafts: [], startupPicks: [], tradedPicks: [], matchups: [], transactions: [], bracket: null,
   userMap: new Map(), rosterMap: new Map(), ledger: null,
 };
 
@@ -139,6 +139,12 @@ export async function loadMatchups() {
   S.matchups = ms.filter(x => x.status === 'fulfilled' && Array.isArray(x.value.data)).map(x => x.value);
 }
 
+export async function loadTransactions() {
+  const week = Math.max(1, Number(S.state.week || 1), Number(S.league.settings?.last_scored_leg || 0));
+  const ts = await Promise.allSettled(Array.from({ length: Math.min(week, 18) }, (_, i) => get(`/league/${CFG.leagueId}/transactions/${i + 1}`)));
+  S.transactions = ts.filter(x => x.status === 'fulfilled' && Array.isArray(x.value)).flatMap(x => x.value);
+}
+
 export async function loadBracket() {
   try { S.bracket = await get(`/league/${CFG.leagueId}/winners_bracket`); } catch { S.bracket = null; }
 }
@@ -162,7 +168,7 @@ export async function loadAll() {
   S.tradedPicks = traded.status === 'fulfilled' ? traded.value : [];
   const startup = S.drafts.find(d => String(d.season) === '2026');
   await Promise.allSettled([
-    loadMatchups(), loadBracket(), loadLedger(),
+    loadMatchups(), loadBracket(), loadLedger(), loadTransactions(),
     startup ? get(`/draft/${startup.draft_id}/picks`).then(p => { S.startupPicks = p; }) : null,
   ]);
 }

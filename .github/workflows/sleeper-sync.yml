@@ -54,6 +54,20 @@ jobs:
               wanted.update(str(x) for x in (roster.get('players') or []))
               wanted.update(str(x) for x in (roster.get('reserve') or []))
               wanted.update(str(x) for x in (roster.get('taxi') or []))
+          # Players who started, were traded or were dropped this season also need names and
+          # positions for the Data Lab, even if no roster holds them now.
+          league = endpoints.get(f'/league/{LEAGUE}') or {}
+          state = endpoints.get('/state/nfl') or {}
+          last_week = max(int(state.get('week') or 0), int((league.get('settings') or {}).get('last_scored_leg') or 0), 1)
+          for week in range(1, min(last_week, 18) + 1):
+              try:
+                  for m in get(f'/league/{LEAGUE}/matchups/{week}') or []:
+                      wanted.update(str(x) for x in (m.get('players') or []))
+                  for t in get(f'/league/{LEAGUE}/transactions/{week}') or []:
+                      wanted.update(str(x) for x in (t.get('adds') or {}))
+                      wanted.update(str(x) for x in (t.get('drops') or {}))
+              except Exception as exc:
+                  print(f'week {week}: {exc}')
           all_players = get('/players/nfl')
           endpoints['/players/nfl'] = {pid: all_players[pid] for pid in wanted if pid in all_players}
 
