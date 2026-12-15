@@ -213,6 +213,18 @@
         2029
       ],
       "amount": 100
+    },
+    {
+      "id": "e1797339924827",
+      "date": "2026-11-13",
+      "type": "in",
+      "rosterId": 4,
+      "team": "Goofy’s Gridiron Gang",
+      "seasons": [
+        2028,
+        2029
+      ],
+      "amount": 100
     }
   ]
 }
