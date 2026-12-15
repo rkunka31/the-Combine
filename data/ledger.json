@@ -247,6 +247,17 @@
         2028
       ],
       "amount": 50
+    },
+    {
+      "id": "e1797340036233",
+      "date": "2026-10-13",
+      "type": "in",
+      "rosterId": 3,
+      "team": "McSpencer",
+      "seasons": [
+        2029
+      ],
+      "amount": 50
     }
   ]
 }
