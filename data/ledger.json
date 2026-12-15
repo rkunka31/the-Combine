@@ -225,6 +225,17 @@
         2029
       ],
       "amount": 100
+    },
+    {
+      "id": "e1797339983572",
+      "date": "2026-11-12",
+      "type": "in",
+      "rosterId": 2,
+      "team": "Sensitive Specht Slayer",
+      "seasons": [
+        2028
+      ],
+      "amount": 50
     }
   ]
 }
