@@ -258,18 +258,6 @@
         2029
       ],
       "amount": 50
-    },
-    {
-      "id": "e1797345903392",
-      "date": "2026-12-15",
-      "type": "out",
-      "rosterId": 11,
-      "team": "SpiceyChorizo",
-      "seasons": [
-        2027
-      ],
-      "amount": 70,
-      "award": "Regular-season winner"
     }
   ]
 }
