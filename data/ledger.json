@@ -270,6 +270,17 @@
       ],
       "amount": 70,
       "award": "Regular-season winner"
+    },
+    {
+      "id": "e1797346112483",
+      "date": "2026-12-15",
+      "type": "in",
+      "rosterId": 1,
+      "team": "Kunks31",
+      "seasons": [
+        2028
+      ],
+      "amount": 50
     }
   ]
 }
