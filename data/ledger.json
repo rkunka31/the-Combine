@@ -201,6 +201,18 @@
       ],
       "amount": 100,
       "note": "Initial payment, Seasons 1 and 2"
+    },
+    {
+      "id": "e1797339176054",
+      "date": "2026-12-07",
+      "type": "in",
+      "rosterId": 11,
+      "team": "SpiceyChorizo",
+      "seasons": [
+        2028,
+        2029
+      ],
+      "amount": 50
     }
   ]
 }
