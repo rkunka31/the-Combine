@@ -133,7 +133,7 @@ export function weeksPlayed() {
 // ---- Loading ----------------------------------------------------------------
 
 export async function loadMatchups() {
-  const week = Math.max(1, Number(S.state.week || 1));
+  const week = Math.max(1, Number(S.state.week || 1), Number(S.league.settings?.last_scored_leg || 0));
   const ms = await Promise.allSettled(Array.from({ length: week }, (_, i) =>
     get(`/league/${CFG.leagueId}/matchups/${i + 1}`).then(data => ({ week: i + 1, data }))));
   S.matchups = ms.filter(x => x.status === 'fulfilled' && Array.isArray(x.value.data)).map(x => x.value);
